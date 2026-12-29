@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101619">
+  <title>INTERCEPTOR — Tornado Field Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Interceptor home"><span class="brand-mark"><i></i><i></i><i></i></span><span>INTER<span class="brand-accent">CEPTOR</span><small>FIELD RESEARCH SYSTEMS</small></span></a>
+      <div class="top-center"><span class="live-dot"></span><span id="statusLabel">SANDBOX STANDBY</span><span class="top-divider"></span><span class="mono" id="clock">00:00:00Z</span></div>
+      <div class="top-right"><span class="weather-chip"><span class="weather-icon">◒</span> SUPERCELL WATCH <b>HIGH</b></span><button class="icon-button" id="soundBtn" title="Toggle ambient sound" aria-label="Toggle ambient sound">♫</button><button class="icon-button" id="helpBtn" title="How to play" aria-label="How to play">?</button></div>
+    </header>
+
+    <section class="mission-strip">
+      <div><div class="eyebrow">FIELD OPERATION <span class="slash">/</span> OKLAHOMA PANHANDLE</div><h1>THE APPROACH <span class="heading-dash">—</span> <span class="muted-title">SUPERCELL 04</span></h1></div>
+      <div class="mission-meta"><span class="meta-label">LOCAL TIME</span><strong id="localTime">18:42</strong><span class="meta-separator"></span><span class="meta-label">VISIBILITY</span><strong>4.8 <small>KM</small></strong><span class="meta-separator"></span><span class="meta-label">OBSERVER</span><strong>UNIT <span class="accent-text">07</span></strong></div>
+    </section>
+
+    <section class="dashboard">
+      <aside class="telemetry-panel panel">
+        <div class="panel-head"><span class="eyebrow">LIVE TELEMETRY</span><span class="signal"><i></i> NOAA LINK</span></div>
+        <div class="metric-block distance-block"><div class="metric-caption">STORM RANGE <span>RADAR EST.</span></div><div class="metric-value"><span id="distance">4.2</span><small>KM</small></div><div class="range-track"><i id="rangeFill"></i><span class="range-pin"></span></div><div class="metric-foot"><span>FAR</span><span>IMPACT ZONE</span></div></div>
+        <div class="telemetry-grid">
+          <article class="mini-metric"><div><span class="mini-icon wind-icon">↗</span><span>WIND SPEED</span></div><strong><span id="windSpeed">18</span><small> MPH</small></strong><div class="mini-bar"><i id="windBar"></i></div></article>
+          <article class="mini-metric"><div><span class="mini-icon pressure-icon">⌁</span><span>PRESSURE</span></div><strong><span id="pressure">1008</span><small> MB</small></strong><div class="pressure-read"><i></i> <span id="pressureDelta">STEADY</span></div></article>
+          <article class="mini-metric"><div><span class="mini-icon ef-icon">EF</span><span>EST. RATING</span></div><strong class="rating"><span id="rating">EF0</span></strong><div class="rating-caption">PRELIMINARY</div></article>
+          <article class="mini-metric"><div><span class="mini-icon motion-icon">⌖</span><span>STORM TRACK</span></div><strong class="track-value">ENE <small>at 32 mph</small></strong><div class="track-caption"><span>▰ ▰ ▱</span> MOVING</div></article>
+        </div>
+        <div class="alert-box"><span class="alert-symbol">!</span><div><b id="alertTitle">SEVERE WEATHER WATCH</b><span id="alertText">Conditions favorable for tornadogenesis.</span></div></div>
+        <div class="panel-foot"><span>RADAR UPDATE</span><span class="mono" id="radarTime">--:--:--</span></div>
+      </aside>
+
+      <section class="scene-column">
+        <div class="scene-frame panel" id="sceneFrame">
+          <canvas id="scene" aria-label="Side-view tornado field simulation"></canvas>
+          <div class="scene-topline"><div class="scene-tag"><span class="crosshair">⊕</span> FIELD VIEW <span class="tag-divider">/</span> <span id="viewLabel">NNE · 2.4 KM</span></div><div class="scene-actions"><button class="scene-tool active" id="windToggle"><span>≈</span> WIND FIELD</button><button class="scene-tool" id="gridToggle"><span>⊞</span> GRID</button><button class="expand-btn" id="expandBtn" title="Expand view">⛶</button></div></div>
+          <div class="scene-bottomline"><div class="legend"><span><i class="legend-wind"></i> WIND VECTOR</span><span><i class="legend-probe"></i> PROBE</span><span><i class="legend-shelter"></i> SAFE ZONE</span></div><div class="scene-coordinate mono">36° 52' 14.2" N &nbsp; 101° 12' 08.6" W</div></div>
+          <div class="scene-hint" id="sceneHint">CLICK THE GROUND TO DEPLOY A SENSOR PROBE <span>·</span> 3 AVAILABLE</div>
+          <div class="scene-toast" id="toast" aria-live="polite"></div>
+        </div>
+        <div class="simulation-bar panel">
+          <div class="sim-state"><span class="state-pulse"></span><div><b id="simState">SIMULATION PAUSED</b><small id="simSubstate">STORM IS DISTANT · OBSERVE CONDITIONS</small></div></div>
+          <div class="timeline"><span class="timeline-start">T+00:00</span><div class="timeline-track"><i id="timelineProgress"></i><span class="timeline-marker"></span></div><span class="timeline-end">IMPACT</span></div>
+          <button class="speed-btn" id="speedBtn" title="Simulation speed"><span>×</span><b id="speedText">1.0</b></button>
+          <button class="start-btn" id="startBtn"><span class="start-icon">▶</span><span id="startText">START SIMULATION</span></button>
+        </div>
+      </section>
+
+      <aside class="mission-panel panel">
+        <div class="panel-head"><span class="eyebrow">FIELD OBJECTIVES</span><span class="objective-count" id="objectiveCount">0 / 3</span></div>
+        <div class="mission-intro"><div class="mission-emblem">⌁</div><div><b>DATA COLLECTION</b><span>Deploy probes along the storm path.</span></div></div>
+        <div class="objective-list">
+          <div class="objective-row" id="obj1"><span class="objective-check">1</span><div><b>Deploy first probe</b><span>Place a sensor in the field</span></div><span class="objective-state">OPEN</span></div>
+          <div class="objective-row" id="obj2"><span class="objective-check">2</span><div><b>Record wind data</b><span>Capture a gust above 65 mph</span></div><span class="objective-state">OPEN</span></div>
+          <div class="objective-row" id="obj3"><span class="objective-check">3</span><div><b>Complete the intercept</b><span>Deploy all 3 probes before impact</span></div><span class="objective-state">OPEN</span></div>
+        </div>
+        <div class="probe-heading"><span>PROBE NETWORK</span><span id="probeCount">03 UNDEPLOYED</span></div>
+        <div class="probe-slots" id="probeSlots"><div class="probe-slot available"><i>⌖</i><span>PROBE 01</span><b>READY</b></div><div class="probe-slot available"><i>⌖</i><span>PROBE 02</span><b>READY</b></div><div class="probe-slot available"><i>⌖</i><span>PROBE 03</span><b>READY</b></div></div>
+        <div class="shelter-card"><div class="shelter-icon">⌂</div><div><b>NEAREST SAFE ZONE</b><span>Northfield storm cellar</span></div><span class="shelter-range">1.2 <small>KM</small></span></div>
+        <button class="reset-btn" id="resetBtn">↻ &nbsp; RESET FIELD SESSION</button>
+      </aside>
+    </section>
+    <footer class="footer"><span>INTERCEPTOR <i>FIELD SYSTEMS</i> <span class="footer-dot">·</span> SIMULATION ONLY</span><span>FIELD NOTES <b id="fieldNote">Awaiting deployment. Click the landscape to place a probe.</b></span><span class="footer-version">BUILD 04.27 <span class="footer-dot">·</span> NOAA DATA LINK <i class="link-ok"></i></span></footer>
+  </main>
+  <div class="modal-backdrop" id="helpModal" aria-hidden="true"><section class="help-modal panel"><button class="modal-close" id="closeHelp">×</button><div class="eyebrow">FIELD MANUAL / 01</div><h2>YOUR EYES ON THE STORM.</h2><p>You're operating a remote tornado research station. Watch the supercell approach from the west, read the live telemetry, and place all three probes before the storm reaches your position.</p><div class="help-steps"><div><b>01</b><span><strong>START THE SIMULATION</strong>Time advances and the tornado draws closer. The wind field intensifies as it approaches.</span></div><div><b>02</b><span><strong>DEPLOY YOUR PROBES</strong>Click anywhere on the landscape. Place sensors along the path to record local wind readings.</span></div><div><b>03</b><span><strong>INTERCEPT & LEARN</strong>Capture a 65+ mph gust and deploy the full network before impact. Toggle wind vectors and grid for analysis.</span></div></div><div class="help-note">This is a fictional educational simulation. Real tornadoes are unpredictable—seek shelter and follow local emergency guidance.</div></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
