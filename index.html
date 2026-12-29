@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101315" />
+  <title>OVAL MAYHEM — Stock Car Sandbox</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Oval Mayhem home"><span class="brand-mark"><i></i><i></i><i></i></span><span>OVAL<span class="brand-light">MAYHEM</span></span></a>
+      <div class="event-label"><span class="live-dot"></span><span>CRASH TEST ARENA</span><b>FREE PLAY</b></div>
+      <div class="top-actions"><span class="session-label">SANDBOX SESSION <span>01</span></span><button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Toggle sound">♫</button><button class="icon-btn" id="helpBtn" aria-label="Controls" title="Controls">?</button></div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="side-panel spawn-panel">
+        <div class="panel-heading"><div><span class="eyebrow">THE GARAGE</span><h1>Make a scene.</h1></div><span class="garage-count" id="garageCount">0 / 16</span></div>
+        <p class="panel-copy">Drop stock cars into the arena. The rest is up to physics.</p>
+        <div class="field-label">SELECT A RIDE</div>
+        <div class="car-picker" id="carPicker">
+          <button class="car-option selected" data-car="stock"><span class="swatch" style="--swatch:#ed4b36"></span><span><b>STOCK CAR</b><small>Balanced · 190 mph</small></span><span class="option-check">✓</span></button>
+          <button class="car-option" data-car="muscle"><span class="swatch" style="--swatch:#eeb53c"></span><span><b>MUSCLE</b><small>Heavy · 160 mph</small></span><span class="option-check">✓</span></button>
+          <button class="car-option" data-car="rally"><span class="swatch" style="--swatch:#50b9a1"></span><span><b>RALLY SPEC</b><small>Agile · 175 mph</small></span><span class="option-check">✓</span></button>
+        </div>
+        <div class="field-label spawn-label">SPAWN POINT</div>
+        <div class="spawn-options"><button class="spawn-choice active" data-spawn="random">Random</button><button class="spawn-choice" data-spawn="pit">Pit lane</button><button class="spawn-choice" data-spawn="center">Infield</button></div>
+        <button class="primary-btn" id="spawnBtn"><span class="plus">＋</span> SPAWN VEHICLE <kbd>ENTER</kbd></button>
+        <button class="secondary-btn" id="waveBtn"><span>✳</span> DROP IN A FIELD <small>6 cars</small></button>
+        <div class="panel-divider"></div>
+        <div class="field-label">CHAOS CONTROL</div>
+        <div class="slider-row"><label for="chaosSlider">Impact force</label><output id="chaosValue">72%</output></div>
+        <input type="range" id="chaosSlider" min="20" max="100" value="72" />
+        <div class="slider-row slider-row-spaced"><label for="trafficSlider">AI traffic</label><output id="trafficValue">4</output></div>
+        <input type="range" id="trafficSlider" min="0" max="10" value="4" />
+        <button class="danger-btn" id="chaosBtn"><span>⚡</span> TRIGGER MAYHEM</button>
+        <div class="sidebar-foot"><span class="key-hint">DRAG TO ORBIT <b>·</b> SCROLL TO ZOOM</span><span class="build-tag">PHYSICS v1.4</span></div>
+      </aside>
+
+      <section class="arena-column">
+        <div class="arena" id="arena">
+          <div id="threeRoot"></div>
+          <div class="arena-vignette"></div>
+          <div class="arena-topline"><div class="track-badge"><span class="track-icon">◉</span><span>THUNDERDOME<br /><b>HALF-MILE OVAL</b></span></div><div class="camera-chip"><span class="rec-dot"></span> LIVE VIEW <span class="cam-divider"></span><button id="cameraBtn">CAM 01 <span>⌄</span></button></div></div>
+          <div class="arena-status"><div class="weather"><span>☀</span> CLEAR <i></i> 72°F</div><div class="speed-readout"><span id="speedNum">000</span><small>MPH</small></div></div>
+          <div class="toast" id="toast"></div>
+          <div class="arena-bottom"><div class="mini-map-wrap"><div class="mini-label">ARENA MAP <span>● LIVE</span></div><canvas id="miniMap" width="176" height="112"></canvas></div><div class="arena-controls"><button id="pauseBtn" class="round-control" title="Pause / resume">Ⅱ</button><button id="resetBtn" class="round-control" title="Reset arena">↻</button><button id="fullscreenBtn" class="round-control" title="Fullscreen">⛶</button></div></div>
+        </div>
+        <div class="telemetry-bar"><div class="telemetry-item"><span class="telemetry-icon red">✦</span><div><small>ON THE TRACK</small><b id="trackCount">00 <em>VEHICLES</em></b></div></div><div class="telemetry-item"><span class="telemetry-icon orange">◈</span><div><small>WRECKS TODAY</small><b id="wreckCount">000</b></div></div><div class="telemetry-item"><span class="telemetry-icon yellow">ϟ</span><div><small>ARENA INTENSITY</small><b><span class="intensity-dots" id="intensityDots"><i></i><i></i><i></i><i></i><i></i></span><em id="intensityLabel">CALM</em></b></div></div><div class="telemetry-right"><span class="green-dot"></span> SIMULATION RUNNING <span id="clock">00:00</span></div></div>
+      </section>
+
+      <aside class="side-panel race-panel">
+        <div class="race-head"><div><span class="eyebrow">THE GRID</span><h2>In the mix <span id="gridCount">00</span></h2></div><button class="small-menu" id="sortBtn" title="Sort standings">•••</button></div>
+        <div class="race-subhead"><span>DRIVER / VEHICLE</span><span>STATUS</span></div>
+        <div class="driver-list" id="driverList"><div class="empty-grid"><span>◌</span><b>THE TRACK IS YOURS</b><small>Spawn a car to start<br />the show.</small></div></div>
+        <div class="spotlight" id="spotlight"><div class="spotlight-top"><span class="eyebrow">ARENA SPOTLIGHT</span><span class="spot-live">● LIVE</span></div><div class="spotlight-empty"><span>✳</span><p>Waiting for a little<br /><b>friendly fire.</b></p></div><div class="spotlight-event" id="spotlightEvent"><span class="event-burst">✳</span><span><b>BIG ONE!</b><small id="eventText">A spectacular wreck just unfolded.</small></span><time id="eventTime">NOW</time></div></div>
+        <div class="race-footer"><span>RACE CONTROL</span><span><i></i> ONLINE</span></div>
+      </aside>
+    </section>
+    <footer class="footer"><span>OVAL MAYHEM <b>© 2025</b></span><span>NO RULES. JUST RUBBER. <i>◆</i> BUILT FOR THE BIG ONE.</span><button id="aboutBtn">ABOUT THE SIM <span>↗</span></button></footer>
+  </main>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><span class="eyebrow">OVAL MAYHEM FIELD GUIDE</span><h2>Welcome to the<br /><em>beautiful mess.</em></h2><p>Build your own stock-car pileup. Spawn drivers, tweak the impact force, then sit back and watch the arena come unglued.</p><div class="guide-grid"><div><kbd>ENTER</kbd><span>Spawn a car</span></div><div><kbd>SPACE</kbd><span>Pause / resume</span></div><div><kbd>DRAG</kbd><span>Orbit the camera</span></div><div><kbd>SCROLL</kbd><span>Zoom the arena</span></div></div><button class="primary-btn" id="gotItBtn">GOT IT — LET IT RIP</button></div></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
