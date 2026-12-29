@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#101513" />
+  <title>3D WAR — Baseplate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game"></canvas>
+    <div class="grain"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">Ⅲ</span><div><b>3D WAR</b><small>ARMORED SANDBOX</small></div></div>
+      <div class="map-label"><span class="live-dot"></span> BASEPLATE <i>•</i> LIVE FIELD</div>
+      <button id="pause-btn" class="icon-btn" aria-label="Pause">Ⅱ</button>
+    </header>
+    <section class="hud">
+      <div class="team-score"><div class="score red"><i></i><b id="red-score">00</b><small>RED</small></div><div class="score blue"><i></i><b id="blue-score">00</b><small>BLUE</small></div></div>
+      <div class="objective"><span>FIELD CONTROL</span><div class="control-track"><i id="control-fill"></i></div><small id="control-label">CONTESTED</small></div>
+      <div class="mini-map"><canvas id="minimap" width="144" height="144"></canvas><span>N</span><b>TACTICAL MAP</b></div>
+      <div class="tank-status" id="tank-status">
+        <div class="status-head"><span>VEHICLE STATUS</span><b id="tank-name">NO VEHICLE</b></div>
+        <div class="health-row"><span>HULL</span><div><i id="hull-fill"></i></div><b id="hull-value">—</b></div>
+        <div class="health-row"><span>ENGINE</span><div><i id="engine-fill"></i></div><b id="engine-value">—</b></div>
+        <div class="health-row"><span>CREW</span><div><i id="crew-fill"></i></div><b id="crew-value">—</b></div>
+        <div class="ammo-line"><span>AP SHELLS</span><b id="ammo-value">— / —</b><span id="reload-state">READY</span></div>
+      </div>
+      <div class="crosshair"><i></i><b></b></div>
+      <div id="hit-marker" class="hit-marker">×</div>
+      <div class="toast" id="toast"></div>
+      <div class="bottom-hint" id="bottom-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE <span>•</span> <kbd>MOUSE</kbd> AIM <span>•</span> <kbd>CLICK</kbd> FIRE</div>
+    </section>
+    <aside class="spawn-panel" id="spawn-panel">
+      <div class="panel-kicker">SANDBOX DEPLOYMENT <span>01 / 01</span></div>
+      <h1>Build your<br><em>battlefield.</em></h1>
+      <p>One tank. Two sides. No limits.</p>
+      <label class="field-label">CHOOSE A SIDE</label>
+      <div class="team-select"><button class="team-choice selected" data-team="red"><i></i>RED FORCE<span>0</span></button><button class="team-choice" data-team="blue"><i></i>BLUE FORCE<span>0</span></button></div>
+      <div class="vehicle-card"><div class="vehicle-top"><span>AVAILABLE VEHICLE</span><b>WWII · MEDIUM TANK</b></div><div class="vehicle-art"><div class="tank-silhouette"><i></i><b></b><span></span></div><div><strong>PANZERKAMPFWAGEN</strong><h2>Panzer III</h2><small>Ausf. J · 50mm KwK 38</small></div></div><div class="specs"><div><b>40</b><span>KM/H</span></div><div><b>50</b><span>MM ARMOR</span></div><div><b>5</b><span>CREW</span></div></div><button id="spawn-btn" class="deploy-btn">DEPLOY PANZER III <span>↗</span></button></div>
+      <div class="panel-footer"><span>MAP: BASEPLATE</span><span>FREEPLAY <i>ON</i></span></div>
+    </aside>
+    <div class="quick-spawn" id="quick-spawn"><button id="quick-deploy">＋ <span>SPAWN PANZER III</span></button><button id="ai-spawn">＋ <span>SPAWN ENEMY</span></button></div>
+    <div class="damage-overlay" id="damage-overlay"></div>
+    <div class="component-panel" id="component-panel"><div><span>INTERNAL DAMAGE</span><button id="close-components">×</button></div><h3>Panzer III <small>CREW COMPARTMENT</small></h3><div class="cutaway"><div class="component engine" data-part="engine"><i>⚙</i><b>ENGINE</b><small>Maybach HL 120</small><em>100%</em></div><div class="component crew" data-part="crew"><i>● ● ●</i><b>CREW</b><small>5 crew members</small><em>100%</em></div><div class="component ammo" data-part="ammo"><i>▥ ▥</i><b>AMMO RACK</b><small>AP ammunition</small><em>100%</em></div></div><p>Damage is localized. A penetrating hit can disable a system — or detonate the rack.</p></div>
+    <div class="pause-screen" id="pause-screen"><div><span>FIELD PAUSED</span><h2>Take a breath,<br><em>Commander.</em></h2><button id="resume-btn">RESUME FIELD <b>→</b></button></div></div>
+    <div class="help-modal" id="help-modal"><div><button id="help-close">×</button><span>FIELD MANUAL</span><h2>Command your<br><em>Panzer III.</em></h2><p><kbd>W A S D</kbd> Drive & steer <kbd>SPACE</kbd> Brake<br><kbd>MOUSE</kbd> Aim turret <kbd>CLICK</kbd> Fire<br><kbd>R</kbd> Reload <kbd>Q / E</kbd> Peek left / right<br><kbd>I</kbd> Internal systems <kbd>V</kbd> Change camera<br><kbd>ESC</kbd> Pause <kbd>F</kbd> Leave tank</p><button id="help-understood">UNDERSTOOD</button></div></div>
+    <div class="start-controls"><button id="help-btn">? <span>CONTROLS</span></button><button id="interior-btn">▣ <span>INTERIOR</span></button><button id="camera-btn">◉ <span>CAMERA</span></button><button id="leave-btn">↙ <span>LEAVE VEHICLE</span></button></div>
+    <div class="mobile-controls"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><button id="mobile-fire">FIRE</button></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
