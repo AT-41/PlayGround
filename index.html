@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a20" />
+  <link rel="icon" href="data:," />
+  <title>Texas Daylight — 4449</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="3D Texas train simulator"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Texas Daylight home"><span class="brand-mark">TD</span><span>RAIL<span class="brand-light">/</span>TEXAS</span></a>
+      <div class="route-chip"><span class="live-dot"></span><span>THE LONE STAR ROUTE</span><i></i><span id="regionLabel">WEST TEXAS</span></div>
+      <button class="icon-button" id="soundButton" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="eyebrow-line"></span> SPECIAL EXCURSION <span class="mission-number">01 / 01</span></div>
+      <h1>THE DAYLIGHT<br><em>IN TEXAS</em></h1>
+      <p>Take the legendary 4449 across the vast Lone Star State. Keep her rolling and bring the Daylight to Houston.</p>
+      <div class="mission-route"><div class="route-stops"><span class="stop done"></span><span class="stop-line"></span><span class="stop current"></span><span class="stop-line"></span><span class="stop"></span></div><div><b>EL PASO</b><span>→</span><b>HOUSTON</b></div></div>
+      <div class="mission-footer"><span>ONE ENGINE. ONE STATE.</span><span>EST. 1962</span></div>
+    </section>
+    <section class="instrument-panel glass">
+      <div class="speed-block"><div class="panel-label">SPEED <span>MPH</span></div><div class="speed-readout"><span id="speedValue">00</span><small>MPH</small></div><div class="speed-track"><i id="speedFill"></i></div></div>
+      <div class="gauge-row"><div class="mini-gauge"><div class="panel-label">BOILER</div><div class="gauge"><div class="gauge-fill boiler"></div><b>82<span>%</span></b></div></div><div class="mini-gauge"><div class="panel-label">FUEL</div><div class="gauge"><div class="gauge-fill fuel" id="fuelFill"></div><b id="fuelValue">96<span>%</span></b></div></div><div class="mini-gauge"><div class="panel-label">BRAKE</div><div class="gauge"><div class="gauge-fill brake" id="brakeFill"></div><b id="brakeValue">18<span>%</span></b></div></div></div>
+      <div class="panel-bottom"><span><i class="status-dot"></i> LOCOMOTIVE <b>4449</b></span><span id="timeValue">08:42 AM</span></div>
+    </section>
+    <section class="location-card glass"><span class="location-pin">✳</span><div><span class="panel-label">CURRENT POSITION</span><b id="locationName">EL PASO</b><small id="mileMarker">MP 000.0 · TEXAS & PACIFIC</small></div></section>
+    <aside class="map-card glass"><div class="map-heading"><span>THE ROUTE</span><span class="map-expand">N ↑</span></div><canvas id="map" width="230" height="160"></canvas><div class="map-footer"><span><i class="legend-line"></i> DAYLIGHT MAIN</span><span>TEXAS</span></div></aside>
+    <div class="objective-toast glass" id="objective"><span class="objective-icon">✦</span><span><b>ALL ABOARD</b><small>Reach Houston aboard the Daylight</small></span><button id="dismissObjective" aria-label="Dismiss">×</button></div>
+    <div class="controls-hint"><span class="keycap">W</span><span class="keycap">S</span><span>THROTTLE</span><i></i><span class="keycap">A</span><span class="keycap">D</span><span>WHISTLE</span><i></i><span class="keycap">C</span><span>CAMERA</span></div>
+    <div class="speed-controls"><button id="brakeButton" title="Apply brakes">−</button><span>TRAIN<br>CONTROLS</span><button id="throttleButton" title="Increase throttle">+</button></div>
+    <div class="bottom-title"><span>445.5 MILES OF</span><b>TEXAS SKY</b></div>
+    <div class="arrival-overlay" id="arrival"><div class="arrival-kicker">MISSION COMPLETE</div><h2>THE DAYLIGHT<br><em>HAS ARRIVED.</em></h2><p>Southern Pacific 4449 · El Paso to Houston</p><button id="restartButton">RUN IT AGAIN <span>↗</span></button></div>
+    <div class="loading" id="loading"><div class="loader-mark">TD</div><span>LAYING THE MAIN LINE</span><i></i></div>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
